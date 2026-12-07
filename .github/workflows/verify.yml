@@ -18,7 +18,8 @@ jobs:
       matrix:
         target: [linux, wasm, android]
     env:
-      LLVM_REVISION: 3394fa1fd54857c4d19a109a1ec05673050ba23a
+      # Android uses llvmorg-23.1.7. Keep the other targets on their tested pin.
+      LLVM_REVISION: ${{ matrix.target == 'android' && '6532c21545b74e8dbc62183785d397da73e2442e' || '3394fa1fd54857c4d19a109a1ec05673050ba23a' }}
       FLUTTER_REVISION: 76a32c1d78f4c7347da4b37fa5553abf039bdf92
       EMSDK_VERSION: 5.0.7
       BUILD_JOBS: "2"
