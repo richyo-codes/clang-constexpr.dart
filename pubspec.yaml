@@ -18,6 +18,9 @@ dev_dependencies:
 
 flutter:
   assets:
-    - lib/dart_clang_constexpr.js
-    - lib/dart_clang_constexpr.wasm
-    - lib/dart_clang_constexpr_loader.js
+    - path: lib/dart_clang_constexpr.js
+      platforms: [web]
+    - path: lib/dart_clang_constexpr.wasm
+      platforms: [web]
+    - path: lib/dart_clang_constexpr_loader.js
+      platforms: [web]
