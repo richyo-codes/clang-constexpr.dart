@@ -55,14 +55,18 @@ final class _NativeBackend implements ClangConstexprBackend {
     String expression, {
     required ClangExpressionLanguage language,
   }) {
-    final encodedLength = utf8.encode(expression).length;
-    final encoded = expression.toNativeUtf8();
-    final result = calloc<_NativeResult>();
+    final bytes = utf8.encode(expression);
+    final resultSize = sizeOf<_NativeResult>();
+    // Store the NUL-terminated input directly after the aligned result struct.
+    final buffer = calloc<Uint8>(resultSize + bytes.length + 1);
+    final result = buffer.cast<_NativeResult>();
     try {
+      final input = buffer + resultSize;
+      input.asTypedList(bytes.length).setAll(0, bytes);
       _evaluateNative(
         _nativeLanguageCode(language),
-        encoded.cast(),
-        encodedLength,
+        input.cast(),
+        bytes.length,
         result,
       );
       final native = result.ref;
@@ -83,8 +87,7 @@ final class _NativeBackend implements ClangConstexprBackend {
             : null,
       );
     } finally {
-      calloc.free(result);
-      malloc.free(encoded);
+      calloc.free(buffer);
     }
   }
 }
