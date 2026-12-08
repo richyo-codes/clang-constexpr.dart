@@ -1,0 +1,7 @@
+{
+  global:
+    pcalc_constexpr_evaluate;
+    pcalc_constexpr_evaluate_language;
+    pcalc_constexpr_result_size;
+  local: *;
+};

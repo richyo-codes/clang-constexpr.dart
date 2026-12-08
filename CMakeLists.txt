@@ -26,6 +26,11 @@ set_target_properties(dart_clang_constexpr PROPERTIES
   CXX_VISIBILITY_PRESET hidden
   VISIBILITY_INLINES_HIDDEN YES
 )
+if(ANDROID AND PCALC_CONSTEXPR_BUILD_SHARED)
+  set(android_exports "${CMAKE_CURRENT_SOURCE_DIR}/native/android/evaluator.map")
+  target_link_options(dart_clang_constexpr PRIVATE "LINKER:--version-script=${android_exports}")
+  set_property(TARGET dart_clang_constexpr APPEND PROPERTY LINK_DEPENDS "${android_exports}")
+endif()
 if(PCALC_CONSTEXPR_ENABLE_IPO)
   include(CheckIPOSupported)
   check_ipo_supported(RESULT PCALC_CONSTEXPR_IPO_SUPPORTED OUTPUT PCALC_CONSTEXPR_IPO_ERROR)
